@@ -354,7 +354,7 @@ footer.site { border-top: 1px solid var(--line-soft); padding: 30px 40px; font-s
   .brand .mark { font-size: 20px; }
   .nav { gap: 11px; }
   .nav a { font-size: 13.5px; }
-  .nav a[data-r="plan"], .nav a[data-r="glossary"] { display: none; }
+  .nav a[data-r="plan"], .nav a[data-r="glossary"], .nav a[data-r="about"] { display: none; }
   .topbar { gap: 10px; }
 }
 

@@ -1,13 +1,13 @@
 /* Shared data: phases, study plan, hero chart, extra library entries */
 window.FIN = {
   modules: [],
-  meta: { handle: "nshk28", github: "https://github.com/nshk28", repo: "https://github.com/nshk28/finanzas", started: "December 2026" },
-  // Learning log — newest first. Add an entry each time you learn or add something.
-  journal: [
-    { date: "2026-12-06", title: "How banks really create money", tags: ["Banks", "Money"], modules: ["banks"],
-      text: "Added Module 02. The biggest surprise so far: most money isn't printed by the RBI at all — banks create it when they lend, and an ATM withdrawal doesn't change the money supply. Built a step-by-step money-flow diagram and a repo-rate history chart to make it stick." },
-    { date: "2026-12-05", title: "Day 1 — mapping the territory", tags: ["Plan"], modules: ["money", "micro", "macro", "bubbles", "startups"],
-      text: "Started from zero. Listed everything I wanted to understand — money, micro & macro, how markets work, the stock market, investing vs trading, the world map of markets, the US market, four centuries of bubbles, and how VCs read startups — then put it in the order a beginner should learn it. Drew on MIT OpenCourseWare, Shiller's Yale course and books like Venture Capital Strategy." }
+  meta: { name: "Finanzas", repo: "https://github.com/nshk28/finanzas", started: "December 2026", year: 2026 },
+  // "What's new" — newest first. Add an entry whenever content is added or improved.
+  updates: [
+    { date: "2026-12-06", title: "New module: Banks & the Money Machine", tags: ["Foundations", "New module"], modules: ["banks"],
+      text: "What a bank is, how it earns, who prints India's notes, who decides how much money exists, and how the economy is kept stable. Includes a step-by-step money-flow diagram, a money-multiplier simulator and a repo-rate history chart." },
+    { date: "2026-12-05", title: "Finanzas launches", tags: ["Launch"], modules: ["money", "micro", "macro", "bubbles", "startups"],
+      text: "Fourteen beginner modules across six phases: foundations, finance, the stock market, the world economy, financial history and startups. Every module has animated charts, a quiz and curated sources from MIT OpenCourseWare, Yale and classic books." }
   ],
   phases: [
     { key: "I", label: "Phase I", name: "Foundations", desc: "What money is, how banks create it, and the two lenses of economics." },

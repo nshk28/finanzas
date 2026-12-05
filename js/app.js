@@ -30,10 +30,11 @@
       });
     });
     html += `<h4>Reference</h4>
-      <a class="side-link" href="#/log"><span class="n">→</span><span>Learning log</span></a>
+      <a class="side-link" href="#/updates"><span class="n">→</span><span>What's new</span></a>
       <a class="side-link" href="#/plan"><span class="n">→</span><span>Study plan</span></a>
       <a class="side-link" href="#/glossary"><span class="n">→</span><span>Glossary</span></a>
-      <a class="side-link" href="#/library"><span class="n">→</span><span>Library</span></a>`;
+      <a class="side-link" href="#/library"><span class="n">→</span><span>Library</span></a>
+      <a class="side-link" href="#/about"><span class="n">→</span><span>About</span></a>`;
     $("#sidebar").innerHTML = html;
   }
 
@@ -63,18 +64,46 @@
     return `<div class="week reveal"><div class="wk">${fmtDay(e.date)}</div><div><h4>${e.title}</h4><p style="margin:0 0 6px">${e.text}</p>${links ? `<div class="small muted">${links}</div>` : ""}${(e.tags || []).length ? `<div class="filter-row" style="margin:10px 0 0">${e.tags.map((t) => `<span class="chip">${t}</span>`).join("")}</div>` : ""}</div></div>`;
   }
 
-  /* ---------- LOG ---------- */
-  function log() {
-    layout(true); setNav("log");
+  /* ---------- UPDATES ---------- */
+  function updates() {
+    layout(true); setNav("updates");
     $("#main").innerHTML = `<div class="page">
-      <div class="eyebrow">Learning in public</div>
-      <h1>The learning log</h1>
-      <p class="lede">A running record of what I'm learning, what surprised me, and what I've added to Finanzas. Newest first.</p>
-      <div class="callout think"><h5>Why I'm doing this</h5><p>Finance and economics felt like a wall of jargon. So I'm teaching it to myself in the open — one concept at a time, in beginner order — and turning my notes into the resource I wish I'd had on day one. If you're starting out too, follow along; the site keeps growing as I learn.</p></div>
-      ${FIN.journal.map(logHTML).join("")}
-      <p class="muted small" style="margin-top:30px">Started ${FIN.meta.started}. Follow along or suggest resources on <a href="${FIN.meta.repo}" target="_blank" rel="noopener">GitHub</a>.</p>
+      <div class="eyebrow">Changelog</div>
+      <h1>What's new</h1>
+      <p class="lede">New modules, tools and improvements, newest first. Finanzas is updated regularly.</p>
+      ${FIN.updates.map(logHTML).join("")}
     </div>`;
     mountReveal($("#main"));
+  }
+
+  /* ---------- ABOUT ---------- */
+  function about() {
+    layout(true); setNav("about");
+    $("#main").innerHTML = `<div class="page">
+      <div class="eyebrow">About</div>
+      <h1>About Finanzas</h1>
+      <p class="lede">A free, structured introduction to economics, finance and markets for people starting from zero.</p>
+      <h2>Why it exists</h2>
+      <p>Most finance content is either too shallow (tips and hot takes) or too technical (textbooks and jargon). Finanzas sits in between: a single path that starts with "what is money?" and ends with reading crash charts, valuing companies and thinking like a venture capitalist — with every idea shown visually and tested with a quiz.</p>
+      <h2>Who it's for</h2>
+      <ul>
+        <li>Students and early-career professionals who want to understand the economy and markets properly.</li>
+        <li>New investors who want foundations before putting money to work.</li>
+        <li>Anyone curious about how money, banks, central banks and crises actually work — with an Indian and global lens.</li>
+      </ul>
+      <h2>How to use it</h2>
+      <ol class="steps">
+        <li><strong>Follow the order.</strong> Each phase builds on the last. The <a href="#/plan">8-week plan</a> sets a realistic pace.</li>
+        <li><strong>Interact with every chart.</strong> Hover, drag the sliders, toggle linear/log scales.</li>
+        <li><strong>Take each quiz</strong> and read the explanations, especially for wrong answers.</li>
+        <li><strong>Go deeper</strong> with the curated <a href="#/library">library</a> — MIT OpenCourseWare, Yale, classic books and Indian resources.</li>
+      </ol>
+      <p>Your progress and quiz scores are stored only in your own browser. No account is needed.</p>
+      <h2 id="disclaimer">Disclaimer</h2>
+      <div class="callout warn"><h5>Educational content only</h5><p>Finanzas is for education and general information. It is <strong>not</strong> investment, financial, tax or legal advice, and nothing here is a recommendation to buy or sell any security. Investing involves risk, including loss of capital. Historical chart data is approximate and rounded for teaching; verify figures with official sources before relying on them. Consider consulting a SEBI-registered investment adviser before making financial decisions.</p></div>
+      <h2>Feedback & corrections</h2>
+      <p>Spotted an error or have a resource to suggest? Open an issue on <a href="${FIN.meta.repo}/issues" target="_blank" rel="noopener">GitHub</a>.</p>
+    </div>`;
   }
 
   /* ---------- HOME ---------- */
@@ -95,20 +124,20 @@
     });
     $("#main").innerHTML = `<div class="page wide">
       <section class="hero">
-        <div class="eyebrow">A learning journal · economics, finance & markets</div>
+        <div class="eyebrow">Free course · economics, finance & markets</div>
         <h1>Finanzas</h1>
-        <p class="lede">I'm learning economics, finance and markets from scratch — and logging the whole journey here: the concepts in the order they finally made sense, the charts that made them click, quizzes to test myself, and the best resources I found. If you're a beginner, start where I started.</p>
-        <p class="muted small" style="margin-top:-14px">${total} modules so far · last updated ${fmtDay(FIN.journal[0].date)} · kept up to date as I learn</p>
-        <div class="btn-row"><a class="btn primary" href="#/m/${(mods.find((m) => !s.done[m.id]) || mods[0]).id}" style="border-bottom:1px solid var(--accent)">${done ? "Continue learning →" : "Start with Module 01 →"}</a><a class="btn" href="#/log" style="border-bottom:1px solid var(--line)">Read my learning log</a><a class="btn" href="#/plan" style="border-bottom:1px solid var(--line)">The 8-week plan</a></div>
+        <p class="lede">Learn how money, markets and the world economy really work — from first principles, in the order that makes sense. Clear lessons, interactive charts, quizzes and the best free resources, built for complete beginners.</p>
+        <p class="muted small" style="margin-top:-14px">${total} modules · ${FIN.updates.length} updates · last updated ${fmtDay(FIN.updates[0].date)}</p>
+        <div class="btn-row"><a class="btn primary" href="#/m/${(mods.find((m) => !s.done[m.id]) || mods[0]).id}" style="border-bottom:1px solid var(--accent)">${done ? "Continue learning →" : "Start with Module 01 →"}</a><a class="btn" href="#/plan" style="border-bottom:1px solid var(--line)">The 8-week plan</a><a class="btn" href="#/about" style="border-bottom:1px solid var(--line)">How it works</a></div>
         <figure class="hero-chart" data-chart="hero"></figure>
       </section>
       <div class="stat-row">
         <div><b>${total}</b>Modules</div><div><b>${qs}</b>Quiz questions</div><div><b>${ch}</b>Charts & tools</div><div><b>${done}/${total}</b>Your progress</div>
       </div>
       <div class="overall"><span>Overall progress</span><span class="track"><span class="fill" style="width:0"></span></span><span class="num">${Math.round((done / total) * 100)}%</span></div>
-      <h2 style="margin-top:50px">Latest from the log</h2>
-      ${FIN.journal.slice(0, 2).map(logHTML).join("")}
-      <p><a href="#/log">All log entries →</a></p>
+      <h2 style="margin-top:50px">What's new</h2>
+      ${FIN.updates.slice(0, 2).map(logHTML).join("")}
+      <p><a href="#/updates">All updates →</a></p>
       <h2 style="margin-top:50px">The path</h2>
       <p>Each phase builds on the one before it. Read the lesson, play with the charts, take the quiz, then open one of the “go deeper” sources. Your progress is saved in your own browser.</p>
       ${phases}
@@ -251,7 +280,8 @@
     if (!a) home();
     else if (a === "m") moduleView(b);
     else if (a === "plan") plan();
-    else if (a === "log") log();
+    else if (a === "updates" || a === "log") updates();
+    else if (a === "about") about();
     else if (a === "glossary") glossary();
     else if (a === "library") library();
     else if (a === "modules") { location.hash = "#/m/" + mods[0].id; return; }
