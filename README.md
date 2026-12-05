@@ -28,15 +28,6 @@ The site also has:
 - ⭐ Star the repo to get notified when I add modules
 - Suggest a resource or point out a mistake by opening an issue
 
-## Run it locally
-
-Plain HTML, CSS and JavaScript. No build step.
-
-```
-python -m http.server 5173
-```
-Then open http://localhost:5173
-
 ## Adding to it (notes to self)
 
 - **New update entry:** add an object at the top of `updates` in `js/data.js`
