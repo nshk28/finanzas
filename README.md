@@ -42,6 +42,7 @@ Then open http://localhost:5173
 - **New update entry:** add an object at the top of `updates` in `js/data.js`
 - **New module:** copy a file in `js/modules/`, set `id`, `num`, `phase`, then add a `<script>` tag in `index.html`
 - Charts come from `js/charts.js`, a small dependency-free SVG chart engine
+- After changing CSS/JS, bump the `?v=` number on the tags in `index.html` so visitors don't get stale cached files
 
 ---
 *Educational only, not investment advice. Chart data is approximate and rounded for teaching.*
